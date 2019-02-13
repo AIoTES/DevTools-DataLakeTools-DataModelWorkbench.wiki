@@ -343,3 +343,209 @@ Each supported sub-service is described in detail below
     </tr>
 </tbody>
 </table>
+
+
+<table>
+<thead>
+    <tr>
+        <th>/updateIndex</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>Updates an index for the distributed data, based on specific indexing options. The described API will be further modified after database implementation proceeds further.</td>
+    </tr>
+
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Input</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre> <code>
+{ 
+    "type": "object", 
+    "properties": { 
+        "options": { 
+            "type": "object", 
+            "properties": { 
+                "indexID": { 
+                    "type": "string", 
+                    "description": "The unique ID of the index to update." 
+                }, 
+                "indexBy": { 
+                    "type": "string", 
+                    "description": "The field or property by which to index the data." 
+                }, 
+                "parameters": { 
+                    "type": "object", 
+                    "description": "Any parameters that the specific index field needs in order to create the index." 
+                } 
+            } 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{ 
+    "options": { 
+        "indexID": "index_134", 
+        "indexBy": "time_window", 
+        "parameters": { 
+            "windowSize": 100 
+        } 
+    } 
+}
+
+                                        </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Output</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre><code>
+{ 
+    "type": "object", 
+    "properties": { 
+        "indexID": {
+            "type": "string", 
+            "description": "The unique ID identifying the updated index." 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{
+    "indexID": "index_134"
+}
+                                    </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+</tbody>
+</table>
+
+
+<table>
+<thead>
+    <tr>
+        <th>/deleteIndex</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>Deletes an index for the distributed data. The described API will be further modified after database implementation proceeds further.</td>
+    </tr>
+
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Input</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre> <code>
+{ 
+    "type": "object", 
+    "properties": { 
+        "options": { 
+            "type": "object", 
+            "properties": { 
+                "indexID": { 
+                    "type": "string", 
+                    "description": "The unique ID of the index to delete." 
+                } 
+            } 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{ 
+    "options": { 
+        "indexID": "index_134" 
+    } 
+}
+
+                                        </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Output</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre><code>
+{ 
+    "type": "object", 
+    "properties": { 
+        "message": { 
+            "type": "string", 
+            "description": "A success or failure message." 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{ 
+    "message": "The index with id 'index_134' has been deleted." 
+}
+                                    </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+</tbody>
+</table>
