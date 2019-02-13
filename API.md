@@ -127,3 +127,115 @@ Each supported sub-service is described in detail below
     </tr>
 </tbody>
 </table>
+
+
+
+<table>
+<thead>
+    <tr>
+        <th>/query</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>Submits a query to the ACTIVAGE data model and retrieves the results.</td>
+    </tr>
+
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Input</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre> <code>
+{ 
+    "type": "object", 
+    "properties": { 
+        "query": { 
+            "type": "string", 
+            "description": "The query to submit." 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{ 
+    "query": "select temperature, humidity from env_sensors where date > '2018-05-23' and ds = 'DS_GRC'" 
+}
+
+                                        </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Output</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre><code>
+{ 
+    "type": "object", 
+    "properties": { 
+        "records": { 
+            "type": "array", 
+            "description": "The array of retrieved records.", 
+            "items": { 
+                "type": "object", 
+                "description": "The data of a single record, according to its schema." 
+            } 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{
+    "records": [ 
+        { 
+            "temperature": 27.5, 
+            "humidity": 0.78 
+        }, { 
+            "temperature": 28.3, 
+            "humidity": 0.77 
+        }, { 
+            "temperature": 28.5, 
+            "humidity": 0.79 
+        }, { 
+            "temperature": 28.2, 
+            "humidity": 0.78 
+        }, { 
+            "temperature": 27.2, 
+            "humidity": 0.77 
+        } 
+    ] 
+}
+                                    </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+</tbody>
+</table>
