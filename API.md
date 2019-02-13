@@ -239,3 +239,107 @@ Each supported sub-service is described in detail below
     </tr>
 </tbody>
 </table>
+
+
+<table>
+<thead>
+    <tr>
+        <th>/createIndex</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>Creates an index for the distributed data, based on specific indexing options. The described API will be further modified after database implementation proceeds further.</td>
+    </tr>
+
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Input</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre> <code>
+{ 
+    "type": "object", 
+    "properties": { 
+        "options": { 
+            "type": "object", 
+            "properties": { 
+                "indexBy": { "
+                    type": "string", 
+                    "description": "The field or property by which to index the data." 
+                }, 
+                "parameters": { 
+                    "type": "object", 
+                    "description": "Any parameters that the specific index field needs in order to create the index." 
+                } 
+            } 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{ 
+    "options": { 
+        "indexBy": "time_window", 
+        "parameters": { 
+            "windowSize": 100 
+        } 
+    } 
+}
+
+                                        </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+    <tr>
+        <td><table>
+            <tbody>
+                <tr>
+                    <td>Output</td>
+                    <td>
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td>JSON schema</td>
+                                    <td><pre><code>
+{ 
+    "type": "object",
+    "properties": { 
+        "indexID": { 
+            "type": "string", 
+            "description": "A unique ID identifying the created index." 
+        } 
+    } 
+}
+                                    </code></pre></td>
+                                </tr>
+                                <tr>
+                                    <td>JSON example</td>
+                                    <td><pre><code>
+{
+    "indexID": "index_134"
+}
+                                    </code></pre></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table></td>
+    </tr>
+</tbody>
+</table>
